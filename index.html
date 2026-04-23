@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>机甲战士 - 机甲定制网页游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- 主菜单 -->
+        <div id="main-menu" class="menu-screen active">
+            <div class="menu-content">
+                <h1 class="game-title">机甲战士</h1>
+                <p class="game-subtitle">MECH WARRIOR</p>
+                <div class="menu-buttons">
+                    <button class="menu-btn" onclick="GameUI.showScreen('mech-select')">开始游戏</button>
+                    <button class="menu-btn" onclick="GameUI.showScreen('instructions')">游戏说明</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏说明 -->
+        <div id="instructions" class="menu-screen">
+            <div class="menu-content instructions-content">
+                <h2>游戏说明</h2>
+                <div class="instructions-text">
+                    <p><strong>【游戏目标】</strong></p>
+                    <p>定制你的机甲，与AI对手进行一对一决斗，成为最强机甲战士！</p>
+                    <br>
+                    <p><strong>【操作方式】</strong></p>
+                    <p>• 鼠标左键点击：选择/装备部件</p>
+                    <p>• 数字键 1-4：释放技能</p>
+                    <p>• 空格键：普通攻击</p>
+                    <br>
+                    <p><strong>【技能说明】</strong></p>
+                    <p>• 键1 攻击：使用当前武器攻击</p>
+                    <p>• 键2 防御：激活护盾，减少伤害</p>
+                    <p>• 键3 爆气：短时间提升攻击力</p>
+                    <p>• 键4 大招：释放毁灭性终极攻击</p>
+                </div>
+                <button class="menu-btn back-btn" onclick="GameUI.showScreen('main-menu')">返回</button>
+            </div>
+        </div>
+
+        <!-- 机甲选择 -->
+        <div id="mech-select" class="menu-screen">
+            <div class="menu-content">
+                <h2>选择机甲蓝图</h2>
+                <div class="mech-select-container">
+                    <div class="mech-card" onclick="Game.selectMech('warrior')">
+                        <div class="mech-preview" id="warrior-preview"></div>
+                        <h3>战士型</h3>
+                        <p>攻防均衡，适合新手</p>
+                        <div class="mech-stats">
+                            <span>攻击: ★★★☆☆</span>
+                            <span>防御: ★★★☆☆</span>
+                            <span>速度: ★★★☆☆</span>
+                        </div>
+                    </div>
+                    <div class="mech-card" onclick="Game.selectMech('assassin')">
+                        <div class="mech-preview" id="assassin-preview"></div>
+                        <h3>刺客型</h3>
+                        <p>高攻高速，低防御</p>
+                        <div class="mech-stats">
+                            <span>攻击: ★★★★☆</span>
+                            <span>防御: ★★☆☆☆</span>
+                            <span>速度: ★★★★☆</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="menu-btn back-btn" onclick="GameUI.showScreen('main-menu')">返回</button>
+            </div>
+        </div>
+
+        <!-- 机甲组装 -->
+        <div id="mech-assemble" class="menu-screen">
+            <div class="assemble-container">
+                <div class="assemble-left">
+                    <h3>机甲预览</h3>
+                    <div id="assemble-preview"></div>
+                    <div class="mech-info">
+                        <div class="stat-bar">
+                            <span>生命值</span>
+                            <div class="bar-bg"><div class="bar-fill" id="stat-hp" style="width: 100%"></div></div>
+                            <span id="stat-hp-value">100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <span>攻击力</span>
+                            <div class="bar-bg"><div class="bar-fill" id="stat-atk" style="width: 60%"></div></div>
+                            <span id="stat-atk-value">30</span>
+                        </div>
+                        <div class="stat-bar">
+                            <span>防御力</span>
+                            <div class="bar-bg"><div class="bar-fill" id="stat-def" style="width: 50%"></div></div>
+                            <span id="stat-def-value">25</span>
+                        </div>
+                        <div class="stat-bar">
+                            <span>能量</span>
+                            <div class="bar-bg"><div class="bar-fill" id="stat-energy" style="width: 100%"></div></div>
+                            <span id="stat-energy-value">100</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="assemble-right">
+                    <h3>部件选择</h3>
+                    <div class="parts-tabs">
+                        <button class="tab-btn active" onclick="GameUI.selectPartTab('weapon')">武器</button>
+                        <button class="tab-btn" onclick="GameUI.selectPartTab('armor')">装甲</button>
+                        <button class="tab-btn" onclick="GameUI.selectPartTab('booster')">推进器</button>
+                    </div>
+                    <div class="parts-list" id="parts-weapon">
+                        <div class="part-item" onclick="Game.equipPart('weapon', 'missile')">
+                            <h4>弹道导弹</h4>
+                            <p>攻击力 +15</p>
+                            <span class="part-status equipped">已装备</span>
+                        </div>
+                        <div class="part-item" onclick="Game.equipPart('weapon', 'plasma')">
+                            <h4>等离子炮</h4>
+                            <p>攻击力 +25，消耗能量</p>
+                            <span class="part-status">可装备</span>
+                        </div>
+                        <div class="part-item" onclick="Game.equipPart('weapon', 'laser')">
+                            <h4>激光剑</h4>
+                            <p>攻击力 +20，攻速快</p>
+                            <span class="part-status">可装备</span>
+                        </div>
+                    </div>
+                    <div class="parts-list" id="parts-armor" style="display: none;">
+                        <div class="part-item" onclick="Game.equipPart('armor', 'standard')">
+                            <h4>标准装甲</h4>
+                            <p>防御力 +10</p>
+                            <span class="part-status equipped">已装备</span>
+                        </div>
+                        <div class="part-item" onclick="Game.equipPart('armor', 'heavy')">
+                            <h4>重型装甲</h4>
+                            <p>防御力 +25，速度 -10%</p>
+                            <span class="part-status">可装备</span>
+                        </div>
+                        <div class="part-item" onclick="Game.equipPart('armor', 'energy')">
+                            <h4>能量护盾</h4>
+                            <p>防御力 +15，能量 +20</p>
+                            <span class="part-status">可装备</span>
+                        </div>
+                    </div>
+                    <div class="parts-list" id="parts-booster" style="display: none;">
+                        <div class="part-item" onclick="Game.equipPart('booster', 'standard')">
+                            <h4>标准推进器</h4>
+                            <p>机动性一般</p>
+                            <span class="part-status equipped">已装备</span>
+                        </div>
+                        <div class="part-item" onclick="Game.equipPart('booster', 'high')">
+                            <h4>高速推进器</h4>
+                            <p>速度 +20%，防御力 -5</p>
+                            <span class="part-status">可装备</span>
+                        </div>
+                        <div class="part-item" onclick="Game.equipPart('booster', 'stealth')">
+                            <h4>隐身推进器</h4>
+                            <p>闪避率 +15%</p>
+                            <span class="part-status">可装备</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="assemble-footer">
+                <button class="menu-btn back-btn" onclick="GameUI.showScreen('mech-select')">重新选择</button>
+                <button class="menu-btn primary-btn" onclick="Game.startBattle()">进入战斗</button>
+            </div>
+        </div>
+
+        <!-- 战斗界面 -->
+        <div id="battle-screen" class="battle-screen">
+            <div id="canvas-container"></div>
+            <div class="battle-ui">
+                <!-- 玩家状态 -->
+                <div class="player-status player1">
+                    <h3>你的机甲</h3>
+                    <div class="hp-bar">
+                        <span>HP</span>
+                        <div class="bar-bg"><div class="bar-fill" id="player1-hp" style="width: 100%"></div></div>
+                        <span id="player1-hp-text">100/100</span>
+                    </div>
+                    <div class="energy-bar">
+                        <span>能量</span>
+                        <div class="bar-bg"><div class="bar-fill energy-fill" id="player1-energy" style="width: 100%"></div></div>
+                        <span id="player1-energy-text">100/100</span>
+                    </div>
+                </div>
+                <!-- AI状态 -->
+                <div class="player-status player2">
+                    <h3>AI机甲</h3>
+                    <div class="hp-bar">
+                        <span>HP</span>
+                        <div class="bar-bg"><div class="bar-fill" id="player2-hp" style="width: 100%"></div></div>
+                        <span id="player2-hp-text">100/100</span>
+                    </div>
+                    <div class="energy-bar">
+                        <span>能量</span>
+                        <div class="bar-bg"><div class="bar-fill energy-fill" id="player2-energy" style="width: 100%"></div></div>
+                        <span id="player2-energy-text">100/100</span>
+                    </div>
+                </div>
+                <!-- 技能栏 -->
+                <div class="skill-bar">
+                    <div class="skill" onclick="Game.useSkill('attack')">
+                        <div class="skill-key">1</div>
+                        <div class="skill-icon">⚔️</div>
+                        <span>攻击</span>
+                    </div>
+                    <div class="skill" onclick="Game.useSkill('defend')">
+                        <div class="skill-key">2</div>
+                        <div class="skill-icon">🛡️</div>
+                        <span>防御</span>
+                    </div>
+                    <div class="skill" onclick="Game.useSkill('power')">
+                        <div class="skill-key">3</div>
+                        <div class="skill-icon">⚡</div>
+                        <span>爆气</span>
+                    </div>
+                    <div class="skill" onclick="Game.useSkill('ultimate')">
+                        <div class="skill-key">4</div>
+                        <div class="skill-icon">💥</div>
+                        <span>大招</span>
+                    </div>
+                </div>
+                <!-- 战斗信息 -->
+                <div class="battle-log" id="battle-log">
+                    <div class="log-entry">战斗开始！</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 战斗结果 -->
+        <div id="result-screen" class="menu-screen">
+            <div class="menu-content result-content">
+                <h2 id="result-title">战斗胜利！</h2>
+                <p id="result-message">你击败了AI机甲战士！</p>
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span>造成伤害</span>
+                        <strong id="result-damage">0</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>承受伤害</span>
+                        <strong id="result-taken">0</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>使用技能</span>
+                        <strong id="result-skills">0</strong>
+                    </div>
+                </div>
+                <div class="menu-buttons">
+                    <button class="menu-btn" onclick="GameUI.showScreen('mech-select')">重新选择机甲</button>
+                    <button class="menu-btn primary-btn" onclick="Game.rematch()">再来一局</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/weapon.js"></script>
+    <script src="js/mech.js"></script>
+    <script src="js/skill.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
