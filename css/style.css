@@ -1,0 +1,718 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0d0d1f 0%, #151530 50%, #0d0d1f 100%);
+    color: #f0f0ff;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* 菜单界面 */
+.menu-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #101035 0%, #1a1a4a 50%, #101035 100%);
+    z-index: 100;
+}
+
+.menu-screen.active {
+    display: flex;
+}
+
+.menu-content {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(145deg, rgba(25, 25, 75, 0.95), rgba(35, 35, 85, 0.9));
+    border: 2px solid #6ab7ff;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(106, 183, 255, 0.4),
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+}
+
+.game-title {
+    font-size: 4rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #4a9eff, #ff6b9d, #4a9eff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+    text-shadow: 0 0 20px rgba(74, 158, 255, 0.5);
+    margin-bottom: 10px;
+}
+
+.game-subtitle {
+    font-size: 1.5rem;
+    color: #4a9eff;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.menu-btn {
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #8cc8ff;
+    background: linear-gradient(145deg, rgba(74, 158, 255, 0.1), rgba(74, 158, 255, 0.05));
+    border: 2px solid #6ab7ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    min-width: 200px;
+    text-shadow: 0 0 10px rgba(106, 183, 255, 0.3);
+}
+
+.menu-btn:hover {
+    background: linear-gradient(145deg, rgba(74, 158, 255, 0.3), rgba(74, 158, 255, 0.15));
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(106, 183, 255, 0.5),
+                0 5px 20px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+    border-color: #8cc8ff;
+}
+
+.menu-btn.primary-btn {
+    background: linear-gradient(145deg, #ff8fb3, #ff6b9d);
+    border: 2px solid #ff8fb3;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.menu-btn.primary-btn:hover {
+    background: linear-gradient(145deg, #ffa8c7, #ff8fb3);
+    box-shadow: 0 0 40px rgba(255, 107, 157, 0.6),
+                0 5px 25px rgba(255, 107, 157, 0.4);
+    border-color: #ffa8c7;
+}
+
+.back-btn {
+    margin-top: 20px;
+}
+
+/* 游戏说明 */
+.instructions-content {
+    max-width: 600px;
+    text-align: left;
+}
+
+.instructions-content h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4a9eff;
+}
+
+.instructions-text {
+    line-height: 1.8;
+    color: #b0b0ff;
+}
+
+.instructions-text strong {
+    color: #ff6b9d;
+}
+
+/* 机甲选择 */
+.mech-select-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.mech-card {
+    width: 250px;
+    padding: 20px;
+    background: rgba(30, 30, 80, 0.8);
+    border: 2px solid #4a9eff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(74, 158, 255, 0.4);
+    border-color: #ff6b9d;
+}
+
+.mech-preview {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #4a9eff;
+    border-radius: 5px;
+}
+
+.mech-card h3 {
+    color: #4a9eff;
+    margin-bottom: 10px;
+}
+
+.mech-card p {
+    color: #8080ff;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.mech-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.85rem;
+}
+
+.mech-stats span {
+    display: flex;
+    justify-content: space-between;
+    color: #b0b0ff;
+}
+
+/* 机甲组装 */
+.assemble-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.assemble-content {
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    min-height: 0;
+}
+
+.assemble-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, rgba(25, 25, 65, 0.95), rgba(35, 35, 75, 0.9));
+    border: 2px solid #6ab7ff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.assemble-left h3 {
+    color: #8cc8ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(140, 200, 255, 0.3);
+}
+
+#assemble-preview {
+    flex: 1;
+    min-height: 300px;
+    background: linear-gradient(145deg, rgba(15, 15, 40, 0.9), rgba(25, 25, 50, 0.8));
+    border: 2px solid rgba(106, 183, 255, 0.6);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.mech-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-bar span:first-child {
+    width: 60px;
+    color: #d0d0ff;
+    font-weight: 500;
+}
+
+.bar-bg {
+    flex: 1;
+    height: 22px;
+    background: linear-gradient(145deg, rgba(15, 15, 35, 0.9), rgba(25, 25, 45, 0.8));
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid rgba(106, 183, 255, 0.5);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5ba8ff, #8cc8ff);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(140, 200, 255, 0.5);
+}
+
+.energy-fill {
+    background: linear-gradient(90deg, #ffb84d, #ffcc00);
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+.stat-bar span:last-child {
+    width: 40px;
+    text-align: right;
+    color: #8cc8ff;
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(140, 200, 255, 0.3);
+}
+
+.assemble-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, rgba(25, 25, 65, 0.95), rgba(35, 35, 75, 0.9));
+    border: 2px solid #6ab7ff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.assemble-right h3 {
+    color: #8cc8ff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(140, 200, 255, 0.3);
+}
+
+.parts-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background: linear-gradient(145deg, rgba(74, 158, 255, 0.1), rgba(74, 158, 255, 0.05));
+    border: 1px solid rgba(106, 183, 255, 0.5);
+    color: #a0a0ff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.tab-btn:hover {
+    background: linear-gradient(145deg, rgba(74, 158, 255, 0.2), rgba(74, 158, 255, 0.1));
+    color: #c0c0ff;
+    border-color: #8cc8ff;
+    box-shadow: 0 0 15px rgba(140, 200, 255, 0.3);
+}
+
+.tab-btn.active {
+    background: linear-gradient(145deg, rgba(74, 158, 255, 0.3), rgba(74, 158, 255, 0.15));
+    color: #ffffff;
+    border-color: #8cc8ff;
+    box-shadow: 0 0 20px rgba(140, 200, 255, 0.4);
+    text-shadow: 0 0 10px rgba(140, 200, 255, 0.5);
+}
+
+.parts-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.part-item {
+    padding: 18px;
+    background: linear-gradient(145deg, rgba(30, 30, 70, 0.9), rgba(40, 40, 80, 0.8));
+    border: 1px solid rgba(106, 183, 255, 0.4);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.part-item:hover {
+    background: linear-gradient(145deg, rgba(40, 40, 80, 0.95), rgba(50, 50, 90, 0.9));
+    border-color: #ff8fb3;
+    box-shadow: 0 4px 15px rgba(255, 143, 179, 0.3),
+                0 0 20px rgba(255, 143, 179, 0.2);
+    transform: translateY(-2px);
+}
+
+.part-item h4 {
+    color: #8cc8ff;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    text-shadow: 0 0 8px rgba(140, 200, 255, 0.3);
+}
+
+.part-item p {
+    color: #c0c0ff;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.part-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 14px;
+    background: linear-gradient(145deg, rgba(255, 143, 179, 0.25), rgba(255, 107, 157, 0.15));
+    border: 1px solid #ff8fb3;
+    border-radius: 5px;
+    color: #ffb8cc;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-shadow: 0 0 5px rgba(255, 143, 179, 0.3);
+}
+
+.part-status.equipped {
+    background: linear-gradient(145deg, rgba(140, 200, 255, 0.25), rgba(106, 183, 255, 0.15));
+    border-color: #8cc8ff;
+    color: #b8d8ff;
+    text-shadow: 0 0 5px rgba(140, 200, 255, 0.4);
+    box-shadow: 0 0 10px rgba(140, 200, 255, 0.2);
+}
+
+.assemble-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 18px 25px;
+    background: linear-gradient(145deg, rgba(25, 25, 65, 0.98), rgba(35, 35, 75, 0.95));
+    border: 2px solid #6ab7ff;
+    border-radius: 12px;
+    margin-top: auto;
+    box-shadow: 0 -5px 25px rgba(106, 183, 255, 0.25),
+                0 -2px 10px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.assemble-footer .menu-btn {
+    padding: 14px 45px;
+    font-size: 1.1rem;
+    min-width: 170px;
+    margin: 0;
+    border-radius: 10px;
+}
+
+.assemble-footer .primary-btn {
+    font-size: 1.25rem;
+    padding: 16px 55px;
+    min-width: 190px;
+    box-shadow: 0 0 30px rgba(255, 107, 157, 0.4),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* 战斗界面 */
+.battle-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.battle-screen.active {
+    display: block;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+}
+
+.battle-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.player-status {
+    position: absolute;
+    top: 20px;
+    background: rgba(10, 10, 30, 0.8);
+    border: 2px solid #4a9eff;
+    border-radius: 10px;
+    padding: 15px 20px;
+    min-width: 250px;
+}
+
+.player-status.player1 {
+    left: 20px;
+}
+
+.player-status.player2 {
+    right: 20px;
+    border-color: #ff6b9d;
+}
+
+.player-status h3 {
+    color: #4a9eff;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.player-status.player2 h3 {
+    color: #ff6b9d;
+}
+
+.hp-bar, .energy-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.hp-bar span:first-child,
+.energy-bar span:first-child {
+    width: 40px;
+    font-size: 0.9rem;
+    color: #b0b0ff;
+}
+
+.hp-bar .bar-bg,
+.energy-bar .bar-bg {
+    flex: 1;
+    height: 15px;
+}
+
+.hp-bar span:last-child,
+.energy-bar span:last-child {
+    width: 60px;
+    text-align: right;
+    font-size: 0.85rem;
+    color: #4a9eff;
+}
+
+.player-status.player2 .hp-bar span:last-child,
+.player-status.player2 .energy-bar span:last-child {
+    color: #ff6b9d;
+}
+
+/* 技能栏 */
+.skill-bar {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    pointer-events: auto;
+}
+
+.skill {
+    width: 70px;
+    height: 80px;
+    background: rgba(10, 10, 30, 0.9);
+    border: 2px solid #4a9eff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.skill:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(74, 158, 255, 0.5);
+}
+
+.skill-key {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 20px;
+    height: 20px;
+    background: #4a9eff;
+    color: #0a0a1a;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.skill span {
+    font-size: 0.75rem;
+    color: #b0b0ff;
+}
+
+/* 战斗日志 */
+.battle-log {
+    position: absolute;
+    bottom: 130px;
+    left: 20px;
+    width: 300px;
+    max-height: 150px;
+    background: rgba(10, 10, 30, 0.8);
+    border: 1px solid #4a9eff;
+    border-radius: 5px;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+
+.log-entry {
+    padding: 3px 0;
+    color: #b0b0ff;
+    border-bottom: 1px solid rgba(74, 158, 255, 0.2);
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-entry.player {
+    color: #4a9eff;
+}
+
+.log-entry.enemy {
+    color: #ff6b9d;
+}
+
+.log-entry.damage {
+    color: #ffaa00;
+}
+
+/* 战斗结果 */
+.result-content {
+    max-width: 500px;
+}
+
+#result-title {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+#result-title.victory {
+    color: #4a9eff;
+}
+
+#result-title.defeat {
+    color: #ff6b9d;
+}
+
+#result-message {
+    color: #b0b0ff;
+    margin-bottom: 30px;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item span {
+    display: block;
+    color: #8080ff;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.stat-item strong {
+    font-size: 2rem;
+    color: #4a9eff;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a9eff;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b9d;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.5rem;
+    }
+    
+    .mech-select-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .assemble-container {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .assemble-left,
+    .assemble-right {
+        min-height: 400px;
+    }
+    
+    .skill-bar {
+        gap: 10px;
+    }
+    
+    .skill {
+        width: 60px;
+        height: 70px;
+    }
+}
