@@ -77,88 +77,90 @@
         <!-- 机甲组装 -->
         <div id="mech-assemble" class="menu-screen">
             <div class="assemble-container">
-                <div class="assemble-left">
-                    <h3>机甲预览</h3>
-                    <div id="assemble-preview"></div>
-                    <div class="mech-info">
-                        <div class="stat-bar">
-                            <span>生命值</span>
-                            <div class="bar-bg"><div class="bar-fill" id="stat-hp" style="width: 100%"></div></div>
-                            <span id="stat-hp-value">100</span>
-                        </div>
-                        <div class="stat-bar">
-                            <span>攻击力</span>
-                            <div class="bar-bg"><div class="bar-fill" id="stat-atk" style="width: 60%"></div></div>
-                            <span id="stat-atk-value">30</span>
-                        </div>
-                        <div class="stat-bar">
-                            <span>防御力</span>
-                            <div class="bar-bg"><div class="bar-fill" id="stat-def" style="width: 50%"></div></div>
-                            <span id="stat-def-value">25</span>
-                        </div>
-                        <div class="stat-bar">
-                            <span>能量</span>
-                            <div class="bar-bg"><div class="bar-fill" id="stat-energy" style="width: 100%"></div></div>
-                            <span id="stat-energy-value">100</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="assemble-right">
-                    <h3>部件选择</h3>
-                    <div class="parts-tabs">
-                        <button class="tab-btn active" onclick="GameUI.selectPartTab('weapon')">武器</button>
-                        <button class="tab-btn" onclick="GameUI.selectPartTab('armor')">装甲</button>
-                        <button class="tab-btn" onclick="GameUI.selectPartTab('booster')">推进器</button>
-                    </div>
-                    <div class="parts-list" id="parts-weapon">
-                        <div class="part-item" onclick="Game.equipPart('weapon', 'missile')">
-                            <h4>弹道导弹</h4>
-                            <p>攻击力 +15</p>
-                            <span class="part-status equipped">已装备</span>
-                        </div>
-                        <div class="part-item" onclick="Game.equipPart('weapon', 'plasma')">
-                            <h4>等离子炮</h4>
-                            <p>攻击力 +25，消耗能量</p>
-                            <span class="part-status">可装备</span>
-                        </div>
-                        <div class="part-item" onclick="Game.equipPart('weapon', 'laser')">
-                            <h4>激光剑</h4>
-                            <p>攻击力 +20，攻速快</p>
-                            <span class="part-status">可装备</span>
+                <div class="assemble-content">
+                    <div class="assemble-left">
+                        <h3>机甲预览</h3>
+                        <div id="assemble-preview"></div>
+                        <div class="mech-info">
+                            <div class="stat-bar">
+                                <span>生命值</span>
+                                <div class="bar-bg"><div class="bar-fill" id="stat-hp" style="width: 100%"></div></div>
+                                <span id="stat-hp-value">100</span>
+                            </div>
+                            <div class="stat-bar">
+                                <span>攻击力</span>
+                                <div class="bar-bg"><div class="bar-fill" id="stat-atk" style="width: 60%"></div></div>
+                                <span id="stat-atk-value">30</span>
+                            </div>
+                            <div class="stat-bar">
+                                <span>防御力</span>
+                                <div class="bar-bg"><div class="bar-fill" id="stat-def" style="width: 50%"></div></div>
+                                <span id="stat-def-value">25</span>
+                            </div>
+                            <div class="stat-bar">
+                                <span>能量</span>
+                                <div class="bar-bg"><div class="bar-fill" id="stat-energy" style="width: 100%"></div></div>
+                                <span id="stat-energy-value">100</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="parts-list" id="parts-armor" style="display: none;">
-                        <div class="part-item" onclick="Game.equipPart('armor', 'standard')">
-                            <h4>标准装甲</h4>
-                            <p>防御力 +10</p>
-                            <span class="part-status equipped">已装备</span>
+                    <div class="assemble-right">
+                        <h3>部件选择</h3>
+                        <div class="parts-tabs">
+                            <button class="tab-btn active" onclick="GameUI.selectPartTab('weapon')">武器</button>
+                            <button class="tab-btn" onclick="GameUI.selectPartTab('armor')">装甲</button>
+                            <button class="tab-btn" onclick="GameUI.selectPartTab('booster')">推进器</button>
                         </div>
-                        <div class="part-item" onclick="Game.equipPart('armor', 'heavy')">
-                            <h4>重型装甲</h4>
-                            <p>防御力 +25，速度 -10%</p>
-                            <span class="part-status">可装备</span>
+                        <div class="parts-list" id="parts-weapon">
+                            <div class="part-item" onclick="Game.equipPart('weapon', 'missile')">
+                                <h4>弹道导弹</h4>
+                                <p>攻击力 +15</p>
+                                <span class="part-status equipped">已装备</span>
+                            </div>
+                            <div class="part-item" onclick="Game.equipPart('weapon', 'plasma')">
+                                <h4>等离子炮</h4>
+                                <p>攻击力 +25，消耗能量</p>
+                                <span class="part-status">可装备</span>
+                            </div>
+                            <div class="part-item" onclick="Game.equipPart('weapon', 'laser')">
+                                <h4>激光剑</h4>
+                                <p>攻击力 +20，攻速快</p>
+                                <span class="part-status">可装备</span>
+                            </div>
                         </div>
-                        <div class="part-item" onclick="Game.equipPart('armor', 'energy')">
-                            <h4>能量护盾</h4>
-                            <p>防御力 +15，能量 +20</p>
-                            <span class="part-status">可装备</span>
+                        <div class="parts-list" id="parts-armor" style="display: none;">
+                            <div class="part-item" onclick="Game.equipPart('armor', 'standard')">
+                                <h4>标准装甲</h4>
+                                <p>防御力 +10</p>
+                                <span class="part-status equipped">已装备</span>
+                            </div>
+                            <div class="part-item" onclick="Game.equipPart('armor', 'heavy')">
+                                <h4>重型装甲</h4>
+                                <p>防御力 +25，速度 -10%</p>
+                                <span class="part-status">可装备</span>
+                            </div>
+                            <div class="part-item" onclick="Game.equipPart('armor', 'energy')">
+                                <h4>能量护盾</h4>
+                                <p>防御力 +15，能量 +20</p>
+                                <span class="part-status">可装备</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="parts-list" id="parts-booster" style="display: none;">
-                        <div class="part-item" onclick="Game.equipPart('booster', 'standard')">
-                            <h4>标准推进器</h4>
-                            <p>机动性一般</p>
-                            <span class="part-status equipped">已装备</span>
-                        </div>
-                        <div class="part-item" onclick="Game.equipPart('booster', 'high')">
-                            <h4>高速推进器</h4>
-                            <p>速度 +20%，防御力 -5</p>
-                            <span class="part-status">可装备</span>
-                        </div>
-                        <div class="part-item" onclick="Game.equipPart('booster', 'stealth')">
-                            <h4>隐身推进器</h4>
-                            <p>闪避率 +15%</p>
-                            <span class="part-status">可装备</span>
+                        <div class="parts-list" id="parts-booster" style="display: none;">
+                            <div class="part-item" onclick="Game.equipPart('booster', 'standard')">
+                                <h4>标准推进器</h4>
+                                <p>机动性一般</p>
+                                <span class="part-status equipped">已装备</span>
+                            </div>
+                            <div class="part-item" onclick="Game.equipPart('booster', 'high')">
+                                <h4>高速推进器</h4>
+                                <p>速度 +20%，防御力 -5</p>
+                                <span class="part-status">可装备</span>
+                            </div>
+                            <div class="part-item" onclick="Game.equipPart('booster', 'stealth')">
+                                <h4>隐身推进器</h4>
+                                <p>闪避率 +15%</p>
+                                <span class="part-status">可装备</span>
+                            </div>
                         </div>
                     </div>
                 </div>
